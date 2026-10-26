@@ -120,9 +120,15 @@ rule; `B` format rules; `C` few-shot examples; `D` retry on refusal; `Q` classif
     --labels outputs/gemma27b/route/answers.json --out outputs/gemma27b/routed
 ```
 
-**6. Test-set outputs.** Run step 4 on the test questions, then copy (without an `andrewid` field):
+**6. Test-set outputs.** Put the test questions at `hw2-public/test_questions.json`, run `babel/run_test.sbatch`
+(LG, G and the router labels), then build and check the submission folder and zip:
+
+```bash
+.venv/bin/python -m src.make_system_outputs --questions hw2-public/test_questions.json
+```
+
 `system_output_1.json` = `LG` (one sentence), `system_output_2.json` = Gemma-routed, `system_output_3.json` = `G`
-(short).
+(short); no `andrewid` field.
 
 ## Models and libraries
 
