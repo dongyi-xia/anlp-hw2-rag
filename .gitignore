@@ -1,0 +1,30 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Knowledge resource, chunks and indexes (1.8 GB; rebuilt by src/data and src/retrieval, see README)
+data/
+
+# Course handout repo (clone github.com/anlp-fall2026/hw2-public into hw2-public/)
+hw2-public/
+
+# Job logs
+logs/
+
+# Retrieved chunk text from crawled pages (answers.json and config.json are kept)
+outputs/**/details.jsonl
+
+# LaTeX build files and local backups
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+report/build.log
+report/template_backup/
+
+# Zip staging folder
+dongyix/
+*.zip

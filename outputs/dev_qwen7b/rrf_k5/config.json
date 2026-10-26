@@ -1,0 +1,16 @@
+{
+  "name": "rrf_k5",
+  "closed_book": false,
+  "chunking": "fixed",
+  "method": "hybrid_rrf",
+  "k": 5,
+  "rerank": false,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "today": "October 24, 2026",
+  "questions": "hw2-public/public_evaluation_data.json",
+  "n_questions": 157,
+  "max_tokens": 32,
+  "temperature": 0.0,
+  "run_date": "2026-10-24"
+}

@@ -1,0 +1,26 @@
+# Retrieval answer recall@k on the practice set
+
+Scored on 121 of 157 questions in `public_evaluation_data.json` (those with a reference answer of <= 6 words). A question counts as found if any reference answer appears in the top-k chunks.
+
+| Chunking | Embedding model | Method | R@1 | R@3 | R@5 | R@10 |
+|---|---|---|---|---|---|---|
+| fixed | - | sparse | 0.645 | 0.752 | 0.777 | 0.802 |
+| fixed | bge-small-en-v1.5 | dense | 0.595 | 0.760 | 0.793 | 0.835 |
+| fixed | bge-small-en-v1.5 | hybrid_rrf | 0.669 | 0.785 | 0.826 | 0.835 |
+| fixed | bge-small-en-v1.5 | hybrid_weighted | 0.686 | 0.793 | 0.818 | 0.843 |
+| fixed | bge-base-en-v1.5 | dense | 0.636 | 0.736 | 0.777 | 0.793 |
+| fixed | bge-base-en-v1.5 | hybrid_rrf | 0.628 | 0.752 | 0.793 | 0.818 |
+| fixed | bge-base-en-v1.5 | hybrid_weighted | 0.661 | 0.777 | 0.810 | 0.826 |
+| fixed | bge-large-en-v1.5 | dense | 0.686 | 0.785 | 0.802 | 0.818 |
+| fixed | bge-large-en-v1.5 | hybrid_rrf | 0.694 | 0.785 | 0.810 | 0.818 |
+| fixed | bge-large-en-v1.5 | hybrid_weighted | 0.711 | 0.785 | 0.818 | 0.818 |
+| paragraph | - | sparse | 0.678 | 0.744 | 0.777 | 0.793 |
+| paragraph | bge-small-en-v1.5 | dense | 0.620 | 0.711 | 0.744 | 0.785 |
+| paragraph | bge-small-en-v1.5 | hybrid_rrf | 0.694 | 0.752 | 0.785 | 0.835 |
+| paragraph | bge-small-en-v1.5 | hybrid_weighted | 0.686 | 0.785 | 0.818 | 0.843 |
+| paragraph | bge-base-en-v1.5 | dense | 0.612 | 0.744 | 0.777 | 0.793 |
+| paragraph | bge-base-en-v1.5 | hybrid_rrf | 0.678 | 0.769 | 0.810 | 0.826 |
+| paragraph | bge-base-en-v1.5 | hybrid_weighted | 0.686 | 0.793 | 0.810 | 0.835 |
+| paragraph | bge-large-en-v1.5 | dense | 0.612 | 0.736 | 0.744 | 0.810 |
+| paragraph | bge-large-en-v1.5 | hybrid_rrf | 0.678 | 0.777 | 0.810 | 0.818 |
+| paragraph | bge-large-en-v1.5 | hybrid_weighted | 0.711 | 0.802 | 0.818 | 0.818 |

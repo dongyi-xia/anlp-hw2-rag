@@ -1,0 +1,157 @@
+{"id": "1", "pred": "Stand-Up Lab (Arcade Comedy Theater)", "answers": ["Monday Night Open Mic Comedy!"], "em": 0.0, "f1": 0.20000000000000004, "recall": 0.2, "rouge_l": 0.20000000000000004}
+{"id": "2", "pred": "62.19.2", "answers": ["62.19.2"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "3", "pred": "Manuel Rivera", "answers": ["Manuel Rivera"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "4", "pred": "Steph Tolev", "answers": ["Steph Tolev runs at Pittsburgh Improv from October 22\u201324, 2026.", "Steph Tolev"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "5", "pred": "The NavLab project developed autonomous and semi-autonomous vehicles for various purposes including off-road scouting and automated highways", "answers": ["The NavLab (Navigation Laboratory) project at CMU pioneered self-driving car research in the 1980s and 1990s, leading to advancements in autonomous vehicle technology."], "em": 0.0, "f1": 0.2162162162162162, "recall": 0.19047619047619047, "rouge_l": 0.16216216216216214}
+{"id": "6", "pred": "Sultan D\u00f6ner Kebab & Baklava serves Turkish cuisine", "answers": ["t\u00e4k\u014d offers a fusion of Mexican and Asian-inspired tacos, blending unique flavors in a vibrant setting."], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "7", "pred": "Corneille (Cornelius Guillaume Van Beverloo) (Belgian, 1922)", "answers": ["Corneille (Cornelius Guillaume Van Beverloo)"], "em": 0.0, "f1": 0.8333333333333333, "recall": 1.0, "rouge_l": 0.8333333333333333}
+{"id": "8", "pred": "Tuesday, December 15, 2026 at 7:00 PM ET", "answers": ["December 10, 2026", "December 10"], "em": 0.0, "f1": 0.36363636363636365, "recall": 0.6666666666666666, "rouge_l": 0.36363636363636365}
+{"id": "9", "pred": "Fine Arts", "answers": ["Fine Arts"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "10", "pred": "The context does not provide information on NEC Tournament championships won by Robert Morris men's basketball", "answers": ["1982, 1983, 1989, 1990, 1992, 2009, 2010, 2015, and 2020", "1982; 1983; 1989; 1990; 1992; 2009; 2010; 2015; 2020"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "11", "pred": "#4/#4", "answers": ["The Syracuse Orange rank 16th in the 2026 college-football strength-of-schedule ranking.", "16th", "16"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "12", "pred": "The credit line for \"Ce l'anniversaire de grand p\u00e8re. A cette occasion Lidie r\u00e9cite une po\u00e9sie. (It's grandpa's birthday. On this occasion Lidie recites a poem.)\" is", "answers": ["Bequest of Jane C. Arkus"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "13", "pred": "Chapter 247", "answers": ["Chapter 247 of the Pittsburgh Municipal Code governs Pittsburgh's Institution and Service Privilege Tax.", "Chapter 247", "Pittsburgh Municipal Code Chapter 247"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "14", "pred": "@carnegiemuseumofart", "answers": ["The Carnegie Museum of Art\u2019s Instagram username is @carnegiemuseumofart.", "@carnegiemuseumofart", "carnegiemuseumofart"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "15", "pred": "The context does not provide the name of the conductor for the \"Fiddlesticks: Once Upon a Melody\" concert", "answers": ["Andr\u00e9s Franco"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "16", "pred": "Paul Jenkins", "answers": ["W. Paul Jenkins"], "em": 0.0, "f1": 0.8, "recall": 0.6666666666666666, "rouge_l": 0.8}
+{"id": "17", "pred": "Washington", "answers": ["Washington"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "18", "pred": "1998", "answers": ["1998"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "19", "pred": "The context does not provide Mattress Factory\u2019s Instagram handle", "answers": ["@mattressfactory", "mattressfactory"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "20", "pred": "Del Frisco's Double Eagle Steakhouse", "answers": ["Fogo de Ch\u00e3o, located downtown, offers a traditional Brazilian churrasco experience with an all-you-can-eat selection of fire-roasted meats."], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "21", "pred": "Superintendent of the Bureau of Building Inspection", "answers": ["The Superintendent of the Bureau of Building Inspection"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "22", "pred": "$1,193,518,154", "answers": ["Allegheny County's 2026 adopted operating budget total expenditures are $1,193,518,154.", "$1,193,518,154", "1,193,518,154", "1193518154"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "23", "pred": "2001-09-11", "answers": ["2001"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "24", "pred": "Ohio State", "answers": ["Ohio State"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "25", "pred": "Second Century Acquisition Fund", "answers": ["Second Century Acquisition Fund"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "26", "pred": "1996.44", "answers": ["1996.44"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "27", "pred": "1964 was significant for the Pittsburgh Pirates and Steelers, as the 1964 Pittsburgh Pirates season and 1964 Pittsburgh Steelers season both occurred that year", "answers": ["In 1964, the Pittsburgh Steelers hired head coach Chuck Noll, leading to a period of significant success for the team."], "em": 0.0, "f1": 0.25641025641025644, "recall": 0.29411764705882354, "rouge_l": 0.15384615384615383}
+{"id": "28", "pred": "A celebration of restaurants and dining in Pittsburgh, with winter and summer editions featuring special menus offered during specific dates", "answers": ["Pittsburgh Restaurant Week is a biannual event where participating restaurants across the city offer special prix fixe menus and discounts, celebrating the city's diverse culinary scene."], "em": 0.0, "f1": 0.23809523809523808, "recall": 0.21739130434782608, "rouge_l": 0.14285714285714288}
+{"id": "29", "pred": "02.1", "answers": ["02.1"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "30", "pred": "Alfred S. Wall, Philip Evergood, William Sydney Mount", "answers": ["Alfred S. Wall"], "em": 0.0, "f1": 0.5454545454545454, "recall": 1.0, "rouge_l": 0.5454545454545454}
+{"id": "31", "pred": "4", "answers": ["5 games", "5"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "32", "pred": "4.13 mills", "answers": ["Bethel Park Municipality's real estate tax rate is 4.13 mills.", "4.13 mills"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "33", "pred": "Byham Theater", "answers": ["The Margaret Partee Performing Arts Center hosts the Pittsburgh Savoyards' Winter 2026 production of A Christmas Carol.", "Margaret Partee Performing Arts Center", "Margaret Partee Performing Arts Center in Pittsburgh"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "34", "pred": "Iron Born Pizza serves Michigan Style Pizza and has a White Pie with deliciously tangy onion jam", "answers": ["Iron Born Pizza offers authentic Detroit-style pizza, characterized by a thick, light crust with a crispy edge. Their classic pizza topped with cherry tomatoes, mozzarella, and fresh basil is highly recommended."], "em": 0.0, "f1": 0.26666666666666666, "recall": 0.20689655172413793, "rouge_l": 0.22222222222222224}
+{"id": "35", "pred": "8:00 PM", "answers": ["Sam Shackleton begins at 8:00 p.m. at Thunderbird Cafe & Music Hall on November 11, 2026.", "8:00pm", "8:00 PM"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "36", "pred": "Horace Pippin", "answers": ["Horace Pippin"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "37", "pred": "Alfred Sisley (French, 1839)", "answers": ["Alfred Sisley"], "em": 0.0, "f1": 0.6666666666666666, "recall": 1.0, "rouge_l": 0.6666666666666666}
+{"id": "38", "pred": "Sun Oct 30, 2026 at 7:00 PM", "answers": ["Robert Morris men's soccer and Northern Illinois are scheduled to play on November 3, 2026.", "November 3, 2026", "Nov. 3, 2026", "November 3"], "em": 0.0, "f1": 0.2, "recall": 0.3333333333333333, "rouge_l": 0.2}
+{"id": "39", "pred": "12.47 mills", "answers": ["Dormont Borough's real estate tax rate is 12.4700 mills.", "12.4700 mills", "12.47 mills"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "40", "pred": "Maurice Utrillo", "answers": ["Maurice Utrillo"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "41", "pred": "7:00 PM ET", "answers": ["7:00 PM ET", "7:00 PM", "7 PM ET"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "42", "pred": "delicious smoked and pickled fish, sausages, charcuterie, and other Swedish, seafood-forward offerings", "answers": ["Fet Fisk is a Scandinavian-inspired fine dining restaurant known for innovative dishes like grilled cabbage Caesar salad and unique desserts. The ambiance combines coziness with nautical touches, reflecting the chef's passion for Nordic cuisine."], "em": 0.0, "f1": 0.046511627906976744, "recall": 0.03225806451612903, "rouge_l": 0.046511627906976744}
+{"id": "43", "pred": "5 days", "answers": ["7 days per week", "7"], "em": 0.0, "f1": 0.3333333333333333, "recall": 0.25, "rouge_l": 0.3333333333333333}
+{"id": "44", "pred": "Dan Rooney Jr.", "answers": ["Omar Khan"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "45", "pred": "Boston Bruins", "answers": ["Boston Bruins"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "46", "pred": "Lawrenceville, GA", "answers": ["Lawrenceville"], "em": 0.0, "f1": 0.6666666666666666, "recall": 1.0, "rouge_l": 0.6666666666666666}
+{"id": "47", "pred": "Salisbury Viaduct", "answers": ["The Fort Pitt Bridge, spanning the Monongahela River, is the longest bridge in Pittsburgh, connecting downtown with the Parkway West."], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "48", "pred": "Micha\u00ebl Borremans", "answers": ["Micha\u00ebl Borremans"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "49", "pred": "3,500 individual archival collections", "answers": ["3,500"], "em": 0.0, "f1": 0.4, "recall": 1.0, "rouge_l": 0.4}
+{"id": "50", "pred": "Alfred S. Wall (American, 1825)", "answers": ["Alfred S. Wall"], "em": 0.0, "f1": 0.7499999999999999, "recall": 1.0, "rouge_l": 0.7499999999999999}
+{"id": "51", "pred": "Bequest of Roy A. Hunt", "answers": ["Bequest of Roy A. Hunt"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "52", "pred": "1936", "answers": ["1936"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "53", "pred": "Stanford", "answers": ["Stanford"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "54", "pred": "$11", "answers": ["$11.00.", "$11", "$11.00"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "55", "pred": "2005-02-03", "answers": ["2005-02-03"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "56", "pred": "96", "answers": ["#96", "96"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "57", "pred": "Tepper School of Business", "answers": ["Carnegie Mellon's business school is named the Tepper School of Business."], "em": 0.0, "f1": 0.5714285714285715, "recall": 0.4, "rouge_l": 0.5714285714285715}
+{"id": "58", "pred": "92.56", "answers": ["92.56"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "59", "pred": "Kristen Martin", "answers": ["Kristen Martin", "Kristen Martin, Manager of Artistic Administration"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "60", "pred": "1992", "answers": ["1992"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "61", "pred": "Central Michigan", "answers": ["Rider", "Rider Broncs"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "62", "pred": "800", "answers": ["The FY2026 Bureau of Police Position Summary budgets 800 Total Uniformed Police Officers.", "800", "800 total uniformed police officers"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "63", "pred": "Melia P. Tourangeau", "answers": ["Melia Peters Tourangeau is the President and CEO of the Pittsburgh Symphony Orchestra.", "Melia Peters Tourangeau"], "em": 0.0, "f1": 0.6666666666666666, "recall": 0.6666666666666666, "rouge_l": 0.6666666666666666}
+{"id": "64", "pred": "Level Up Stand-Up", "answers": ["Sketch Comedy Lab"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "65", "pred": "Pascal Adolphe Jean Dagnan-Bouveret", "answers": ["Pascal Adolphe Jean Dagnan-Bouveret"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "66", "pred": "Gift of the Carnegie Museum of Natural History from an Anonymous Donor, Pittsburgh, PA, 1994", "answers": ["Purchase"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "67", "pred": "Gift of Barry Friedman, Ltd.", "answers": ["Gift"], "em": 0.0, "f1": 0.33333333333333337, "recall": 1.0, "rouge_l": 0.33333333333333337}
+{"id": "68", "pred": "1993-10-07", "answers": ["1993-10-07"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "69", "pred": "Mercyhurst", "answers": ["Mercyhurst"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "70", "pred": "Jean-Marc Chatellier's French Bakery", "answers": ["Gaby et Jules is renowned for its authentic French macarons, offering a variety of flavors in an elegant patisserie setting."], "em": 0.0, "f1": 0.0909090909090909, "recall": 0.05555555555555555, "rouge_l": 0.0909090909090909}
+{"id": "71", "pred": "01.1", "answers": ["01.1"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "72", "pred": "Thai specialties", "answers": ["Pusadee's Garden specializes in Northern Thai cuisine, offering dishes like khao soi and sai ua in a serene garden setting."], "em": 0.0, "f1": 0.09523809523809525, "recall": 0.05263157894736842, "rouge_l": 0.09523809523809525}
+{"id": "73", "pred": "This daylong celebration of Carnegie Mellon spirit features CMU-themed activities, student talent showcases, free snacks and giveaways", "answers": ["'Scotty Saturday' is a tradition during Homecoming Weekend featuring various events and activities for students and alumni."], "em": 0.0, "f1": 0.12121212121212122, "recall": 0.125, "rouge_l": 0.12121212121212122}
+{"id": "74", "pred": "7:00 PM", "answers": ["Pitt women's volleyball plays Duke at 7 PM on November 6, 2026.", "7 PM", "7 p.m."], "em": 0.0, "f1": 0.5, "recall": 0.5, "rouge_l": 0.5}
+{"id": "75", "pred": "Jerry Schmitt", "answers": ["Jerry Schmitt"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "76", "pred": "Every Saturday year-round", "answers": ["It is the oldest continuously operating market in western Pennsylvania."], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "77", "pred": "Il Tetto Rooftop Beer Garden", "answers": ["Il Tetto, located atop Sienna Mercato, provides a rooftop beer garden experience with panoramic views of Pittsburgh."], "em": 0.0, "f1": 0.47619047619047616, "recall": 0.3125, "rouge_l": 0.47619047619047616}
+{"id": "78", "pred": "Bequest of Charles J. Rosenbloom", "answers": ["Bequest"], "em": 0.0, "f1": 0.33333333333333337, "recall": 1.0, "rouge_l": 0.33333333333333337}
+{"id": "79", "pred": "The context does not specify the days the Andrew Carnegie Free Library & Music Hall is open", "answers": ["6 days per week", "6"], "em": 0.0, "f1": 0.11764705882352941, "recall": 0.25, "rouge_l": 0.11764705882352941}
+{"id": "80", "pred": "Aaron Shikler", "answers": ["Aaron Shikler"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "81", "pred": "Morris Louis", "answers": ["Morris Louis"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "82", "pred": "1%", "answers": ["1%"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "83", "pred": "77.55", "answers": ["77.55"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "84", "pred": "Nov 01, 2026 8:00 PM", "answers": ["Grateful Shred performs in Pittsburgh on November 1, 2026.", "Grateful Shred performs in Pittsburgh on Nov. 1, 2026."], "em": 0.0, "f1": 0.2857142857142857, "recall": 0.2222222222222222, "rouge_l": 0.2857142857142857}
+{"id": "85", "pred": "Anonymous Gift", "answers": ["Anonymous Gift"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "86", "pred": "New Britain, Conn", "answers": ["New Britain, Connecticut", "New Britain, Conn.", "New Britain"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "87", "pred": "Not on View", "answers": ["Scaife Gallery 13"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "88", "pred": "H.J. Heinz Company", "answers": ["The H.J. Heinz Company, known for its food products, was founded in Pittsburgh in 1869."], "em": 0.0, "f1": 0.35294117647058826, "recall": 0.21428571428571427, "rouge_l": 0.35294117647058826}
+{"id": "89", "pred": "Fine Arts", "answers": ["Fine Arts"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "90", "pred": "Manhattanville", "answers": ["Stevenson"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "91", "pred": "84.8", "answers": ["84.8"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "92", "pred": "The Cut is a location on Carnegie Mellon's campus where Homecoming Spirit Day activities take place", "answers": ["'The Cut' is a central grassy area on campus that was originally a ravine filled in to create open space for gatherings and events."], "em": 0.0, "f1": 0.22857142857142854, "recall": 0.19047619047619047, "rouge_l": 0.22857142857142854}
+{"id": "93", "pred": "May 31", "answers": ["The first-quarter Payroll Expense Tax report and payment are due May 31.", "May 31", "May 31st"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "94", "pred": "John Christie", "answers": ["Beverly Semmes"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "95", "pred": "Edward Hopper", "answers": ["Edward Hopper"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "96", "pred": "$12,000", "answers": ["Mt. Lebanon's LST exemption applies when total earned income and net profits from all sources within the political subdivision are less than $12,000.", "Less than $12,000", "Total earned income and net profits from all sources below $12,000"], "em": 0.0, "f1": 0.5, "recall": 0.3333333333333333, "rouge_l": 0.5}
+{"id": "97", "pred": "Not on View", "answers": ["Scaife Gallery 13"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "98", "pred": "Corneille (Cornelius Guillaume Van Beverloo)", "answers": ["Corneille (Cornelius Guillaume Van Beverloo)"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "99", "pred": "The Pittsburgh Renaissance Festival is held at the Pittsburgh Renaissance Festival website", "answers": ["112 Renaissance Lane, West Newton, PA 15089"], "em": 0.0, "f1": 0.11764705882352941, "recall": 0.14285714285714285, "rouge_l": 0.11764705882352941}
+{"id": "100", "pred": "Mon Aimee Chocolat", "answers": ["Sarris Candies, based in nearby Canonsburg, is famous for its handmade chocolates and elaborate holiday-themed confections."], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "101", "pred": "No, passive income received by a self-employed person or partner is not subject to tax because it is not considered \"earned\" income", "answers": ["No; passive income is not subject to the tax"], "em": 0.0, "f1": 0.5517241379310345, "recall": 1.0, "rouge_l": 0.5517241379310345}
+{"id": "102", "pred": "6 PM", "answers": ["6:00 p.m.", "6 PM", "6:00 PM"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "103", "pred": "Enrico Baj", "answers": ["Enrico Baj"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "104", "pred": "Chris Truby", "answers": ["Chris Truby"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "105", "pred": "Andr\u00e9 Thomkins (Swiss, 1930)", "answers": ["Mel Bochner"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "106", "pred": "1997.58", "answers": ["1997.58"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "107", "pred": "Sir William Orpen", "answers": ["Sir William Orpen"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "108", "pred": "Call 412.471.6088 or email advertising@culturaldistrict.org", "answers": ["Submit a rental inquiry through the AWAACC website"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "109", "pred": "Contemporary Art", "answers": ["Modern and Contemporary Art"], "em": 0.0, "f1": 0.6666666666666666, "recall": 0.5, "rouge_l": 0.6666666666666666}
+{"id": "110", "pred": "Deep Thought was a supercomputer created by Douglas Adams. CMU was not involved in Deep Thought", "answers": ["Deep Thought was a chess-playing computer developed at Carnegie Mellon University in the 1980s, which later became the foundation for IBM's Deep Blue, the first computer to defeat a world chess champion."], "em": 0.0, "f1": 0.23809523809523808, "recall": 0.18518518518518517, "rouge_l": 0.23809523809523808}
+{"id": "111", "pred": "Pittsburgh Greek Food Festivals", "answers": ["The Pittsburgh Greek Food Festival, hosted by local Greek Orthodox churches, celebrates Greek culture with traditional dishes like gyros, baklava, and spanakopita."], "em": 0.0, "f1": 0.24, "recall": 0.14285714285714285, "rouge_l": 0.24}
+{"id": "112", "pred": "50%", "answers": ["50%"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "113", "pred": "2001.45.1", "answers": ["2001.45.1"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "114", "pred": "Wigle Bar & Kitchen", "answers": ["Butcher and the Rye is celebrated for its extensive whiskey collection, complementing its modern American cuisine."], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "115", "pred": "No", "answers": ["No, the Clemente Museum does not have walk-in hours and guided tours require reservations.", "No", "No, reservations are required"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "116", "pred": "Vint Cerf", "answers": ["David D. Clark, a CMU alumnus, played a significant role in developing the ARPANET, the precursor to the modern internet."], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "117", "pred": "Francesco Solimena", "answers": ["Francesco Solimena"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "118", "pred": "On Saturday, October 24, 2026 at 7:00 PM ET", "answers": ["7:00 PM ET"], "em": 0.0, "f1": 0.5, "recall": 1.0, "rouge_l": 0.5}
+{"id": "119", "pred": "Dec 05, 2026", "answers": ["THAT LIKE THIS performs in Pittsburgh on December 5, 2026.", "THAT LIKE THIS performs in Pittsburgh on Dec. 5, 2026."], "em": 0.0, "f1": 0.30769230769230765, "recall": 0.2, "rouge_l": 0.30769230769230765}
+{"id": "120", "pred": "Gift of the artist in honor of Richard Armstrong", "answers": ["Gift"], "em": 0.0, "f1": 0.2222222222222222, "recall": 1.0, "rouge_l": 0.2222222222222222}
+{"id": "121", "pred": "Jean-L\u00e9on G\u00e9r\u00f4me", "answers": ["Jean-L\u00e9on G\u00e9r\u00f4me"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "122", "pred": "The context does not provide information on whether photos are allowed during performances", "answers": ["Only with prior permission from the venue or promoter; policies vary by artist and show, and unauthorized performance photography is prohibited.", "Only with prior venue/promoter permission; artist policies vary by show.", "Prior permission is required for performance photography."], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "123", "pred": "December 23, 2026", "answers": ["The last day of A Musical Christmas Carol is December 23, 2026.", "December 23, 2026", "Dec. 23, 2026"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "124", "pred": "Bequest of Jebba Dixon Wiggin in memory of Harold Hansard Robertson", "answers": ["Bequest"], "em": 0.0, "f1": 0.16666666666666669, "recall": 1.0, "rouge_l": 0.16666666666666669}
+{"id": "125", "pred": "Not on View", "answers": ["Carnegie Music Hall Foyer"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "126", "pred": "Pittsburgh provided significant personnel, war materiel, armament, ammunition, and supplies to the Union Army, and its heavy industry boosted the economy with increased production during the Civil War.", "answers": ["During the Civil War, Pittsburgh was a key supplier of weapons and materials for the Union Army, thanks to its robust manufacturing sector."], "em": 0.0, "f1": 0.39999999999999997, "recall": 0.45, "rouge_l": 0.22222222222222224}
+{"id": "127", "pred": "Allegheny Coffee and Tea Exchange", "answers": ["Commonplace Coffee is renowned for its meticulously roasted beans and expertly crafted espresso drinks, often adorned with intricate latte art."], "em": 0.0, "f1": 0.16000000000000003, "recall": 0.1, "rouge_l": 0.16000000000000003}
+{"id": "128", "pred": "1964-05-26", "answers": ["1964-05-26"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "129", "pred": "New Haven", "answers": ["University at Buffalo"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "130", "pred": "Ohio State", "answers": ["Ohio State"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "131", "pred": "William Merritt Chase", "answers": ["William Merritt Chase"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "132", "pred": "Carnegie Steel Co merged with others to form U.S. Steel Corp", "answers": ["In 1901, the U.S. Steel Corporation was formed in Pittsburgh, becoming the world's first billion-dollar company."], "em": 0.0, "f1": 0.16, "recall": 0.14285714285714285, "rouge_l": 0.16}
+{"id": "133", "pred": "17", "answers": ["17", "No. 17", "#17"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "134", "pred": "Claude Monet (French, 1840)", "answers": ["Claude Monet"], "em": 0.0, "f1": 0.6666666666666666, "recall": 1.0, "rouge_l": 0.6666666666666666}
+{"id": "135", "pred": "Eastern Michigan", "answers": ["Eastern Michigan"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "136", "pred": "Penn State", "answers": ["Penn State"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "137", "pred": "The Kiltie Band is the concert and marching band of Carnegie Mellon University that wears kilts", "answers": ["The 'Kiltie Band' is a marching band at Carnegie Mellon where members traditionally wear kilts during performances."], "em": 0.0, "f1": 0.5517241379310344, "recall": 0.5333333333333333, "rouge_l": 0.5517241379310344}
+{"id": "138", "pred": "2", "answers": ["One", "1"], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "139", "pred": "Margaret Morrison", "answers": ["The College of Fine Arts Building houses the College of Fine Arts at Carnegie Mellon."], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "140", "pred": "Joseph R. Woodwell", "answers": ["Joseph R. Woodwell"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "141", "pred": "71", "answers": ["71", "No. 71", "#71"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "142", "pred": "John F. Peto", "answers": ["John F. Peto"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "143", "pred": "Pittsburgh's oldest surviving river bridge, known for its unique design and stunning longevity", "answers": ["The Smithfield Street Bridge is Pittsburgh\u2019s oldest steel bridge, built in 1883, and is a National Historic Civil Engineering Landmark."], "em": 0.0, "f1": 0.2580645161290323, "recall": 0.2222222222222222, "rouge_l": 0.2580645161290323}
+{"id": "144", "pred": "Julius I. Jacik (Czech, 1874)", "answers": ["Julius Ijasz Jacik"], "em": 0.0, "f1": 0.5, "recall": 0.6666666666666666, "rouge_l": 0.5}
+{"id": "145", "pred": "70.4", "answers": ["70.4"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "146", "pred": "February 28th of the following year", "answers": ["The fourth-quarter Payroll Expense Tax report and payment are due February 28 of the following year.", "February 28 of the following year", "February 28"], "em": 0.0, "f1": 0.8000000000000002, "recall": 0.8, "rouge_l": 0.8000000000000002}
+{"id": "147", "pred": "1958-11-21", "answers": ["1958-11-21"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "148", "pred": "Fine Arts", "answers": ["Fine Arts"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "149", "pred": "5:00 PM", "answers": ["12:00 PM", "12 PM"], "em": 0.0, "f1": 0.5, "recall": 0.5, "rouge_l": 0.5}
+{"id": "150", "pred": "November 12, 2026", "answers": ["November 12, 2026.", "November 12, 2026", "2026-11-12"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "151", "pred": "2016-08-13", "answers": ["2016-08-13"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "152", "pred": "October 31", "answers": ["The third-quarter individual Earned Income Tax estimated payment is due October 31.", "October 31"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "153", "pred": "Sun Dec 13, 2026 at 2 PM", "answers": ["December 13, 2026", "December 13", "Dec. 13, 2026", "2026-12-13"], "em": 0.0, "f1": 0.6, "recall": 1.0, "rouge_l": 0.6}
+{"id": "154", "pred": "Wisconsin", "answers": ["Wisconsin"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
+{"id": "155", "pred": "Every Saturday year-round", "answers": ["July 5, 1941."], "em": 0.0, "f1": 0.0, "recall": 0.0, "rouge_l": 0.0}
+{"id": "156", "pred": "Sundbyberg, SWE", "answers": ["Sundbyberg"], "em": 0.0, "f1": 0.6666666666666666, "recall": 1.0, "rouge_l": 0.6666666666666666}
+{"id": "157", "pred": "Gift of Mr. and Mrs. James H. Beal", "answers": ["Gift of Mr. and Mrs. James H. Beal"], "em": 1.0, "f1": 1.0, "recall": 1.0, "rouge_l": 1.0}
