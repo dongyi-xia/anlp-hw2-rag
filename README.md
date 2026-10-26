@@ -60,6 +60,10 @@ Laptop part (data, chunking, retrieval, scoring):
 python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
+Questions: clone the course handout repo into `hw2-public/` (it provides `public_evaluation_data.json` and
+`leaderboard_queries.json`; it is not committed here). The knowledge resource in `data/` (1.8 GB with indexes) is
+not committed either; step 1 below rebuilds it.
+
 GPU part (answer generation): a Python 3.12 environment with `vllm==0.32.0` plus the retrieval packages above
 (`babel/setup_env.sbatch` builds it on Babel). Gemma-3-27B needs about 2 x 48 GB GPUs (`--tp 2`) and a Hugging
 Face token with the Gemma licence accepted (`HF_TOKEN_PATH`); Qwen2.5-7B fits on one GPU.
