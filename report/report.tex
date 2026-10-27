@@ -57,8 +57,6 @@ Answering questions about a city or university requires both background knowledg
 
 The questions call for different ways of finding evidence. Exact names, dates, and identifiers are well suited to keyword search, while questions phrased differently from the source text may benefit from embedding-based search. I therefore combine BM25 and BGE-small retrieval through reciprocal rank fusion. My final system uses fixed 200-word chunks with a 40-word overlap and passes the top five retrieved passages to Gemma-3-27B-it. I compare this setup with other chunking strategies, retrieval methods, reader models, and answer-length policies.
 
-On the course-provided practice set of 157 questions, my best system achieves a token F1 of 0.664 using rules to choose between short answers and full sentences. On the separate 150-question public leaderboard, answering every question with a sentence earns my best aggregate score of 52.24/100. Short answers perform better overall on the practice set, whereas full sentences earn a higher leaderboard score, especially through improved recall.
-
 
 %======================================================================
 \section{Data Creation}
@@ -104,8 +102,6 @@ I downloaded web pages with \texttt{requests}, parsed HTML and links with Beauti
 Generic extraction sometimes lost important information, such as opponents in sports schedules or dates in calendar grids. I therefore wrote dedicated parsers for these layouts and used JSON or iCal feeds when available. Wikipedia articles were collected through the MediaWiki API. Sports APIs and public CSV files supplied structured records, which I converted into self-contained text entries.
 
 Cleaning removed navigation text, advertisements, and repeated PDF headers and footers. I decoded HTML character codes in 346 documents, repaired 124 words split across lines by hyphens, and removed 28 lines of heavily fragmented text. I discarded documents shorter than 150 characters and exact duplicates after normalizing case and whitespace. I did not summarize or rewrite the extracted prose.
-
-I skipped sources that offered little usable text or were impractical to process, including large scanned archives, audio and video collections, and pages blocked by verification challenges.
 
 \subsection{Annotated training data}
 
@@ -170,8 +166,6 @@ The prompt contains a system instruction, a fixed date of October 24, 2026 for i
 I compare several answer styles because the questions range from requests for a single date to requests for a description. Prompt G requests a short answer and explicitly discourages refusal. Prompt MG requests a 3--10-word phrase, LG requests one complete sentence of about 8--20 words, and XG requests one or two complete sentences totaling about 20--35 words. All four variants use the same refusal fallback: if a refusal is detected, the reader tries again without retrieved context. This may replace a refusal with an unsupported guess.
 
 I also test rules that choose between G and LG using only the question. Questions containing descriptive cues such as ``why'', ``explain'', ``known for'', or ``what kind'' receive the sentence answer; others receive the short answer. A second router uses Gemma to predict SHORT or LONG, while an adaptive prompt asks the reader to choose the length during generation. My routing experiments select between separately generated G and LG answers. Additional prompt comparisons test formatting rules, four self-written examples, and a retry after refusal.
-
-For scoring, I retain the first output line and remove an answer prefix, surrounding quotes, and a trailing period where appropriate.
 
 \subsection{Baselines}
 
@@ -315,10 +309,6 @@ XG, one or two sentences & -- & 23.22 & \textbf{68.50} & 20.24 & \textbf{3.553} 
 \label{tab:leaderboard-results}
 \end{table*}
 
-\subsection{Test-output configurations}
-
-I plan to use LG for \texttt{system\_output\_1.json}, Gemma routing between G and LG for \texttt{system\_output\_2.json}, and G for \texttt{system\_output\_3.json}. All three configurations use Gemma with fixed chunks, BGE-small, RRF, and five retrieved passages.
-% Update this paragraph after generating and checking the final test-output files.
 
 %======================================================================
 \section{Analysis}
@@ -352,8 +342,6 @@ History and general & 25 & .455 & .332 & .456 \\
 \end{table}
 
 I call a question short-reference if at least one reference has six words or fewer; the remaining questions are long-reference. G scores 0.788 F1 on the 121 short-reference questions but only 0.200 on the 36 long-reference questions. LG raises long-reference F1 to 0.362, while lowering short-reference F1 to 0.273. A sentence can help explain an unfamiliar topic, but repeating the question around a correct name or number reduces token precision.
-
-An error audit of G suggests that answer wording is a substantial remaining issue. Among short-reference questions, 87 score at least 0.8 F1 and 16 score between 0.3 and 0.8. Of the remaining 18, three have matching evidence in the retrieved passages, seven have evidence elsewhere in the corpus, and eight have no matching evidence found. Among the 36 long-reference questions, 22 were labeled as having no matching evidence found in the corpus. This likely overstates missing information because the longer references often paraphrase the source material.
 
 \subsection{Comparing my variations}
 
@@ -407,8 +395,6 @@ The end-to-end Qwen results favor RRF as well. It reaches 0.759 F1 on name/phras
 
 \subsection{Example outputs}
 
-I use examples from a rule-based selection: the first questions by ID meeting predefined cases, including retrieval gains, answer-length differences, reader differences, and shared failures. Scores refer to token F1 and should not be read as factual correctness judgments.
-
 \paragraph{Retrieval supplies a missing fact.}
 For the accession number of ``Odalisque Coiffure Verte (Odalisque with Green Headdress)'', the reference is ``62.19.2''. Closed-book Gemma answers ``1923.1.1'' (0.00), while both Qwen with RRF and Gemma G answer ``62.19.2'' (1.00).
 
@@ -417,15 +403,10 @@ For the accession number of ``Odalisque Coiffure Verte (Odalisque with Green Hea
 For the weekly Monday open-mic event, the reference is ``Monday Night Open Mic Comedy!''. G answers ``Stand-Up Lab'' (0.00). LG instead names ``Monday Night Jam'' at the Squirrel Hill Café in a full sentence (0.33). Both identify the wrong event, but LG gains overlap from words surrounding the answer. This limits how strongly I can interpret gains from longer responses using overlap metrics alone.
 
 
-\paragraph{All compared systems can fail.}
-For the conductor of ``Fiddlesticks: Once Upon a Melody'' on November 14, 2026, the reference is Andrés Franco. Closed-book Gemma answers Gustavo Gimeno, Qwen with RRF answers Manfred Honeck, G answers Susanna Mälkki, and LG answers Francesco Lecce-Chong. All score zero. The longer response is more fluent, but it does not resolve the factual error.
-
 %======================================================================
 \section{Conclusion}
 
 I built a retrieval-augmented question-answering system for Pittsburgh and Carnegie Mellon University using BM25, BGE-small, reciprocal rank fusion, and Gemma-3-27B-it. My best practice F1 is 0.664 with rule-based answer-length routing, while the sentence-answer variant achieves my best public leaderboard score of 52.24/100. Retrieval provides a much larger gain than changing the reader. I also find that answer length strongly affects evaluation: short answers work better on the practice set, while one-sentence answers earn a higher leaderboard score.
-
-With more time, I would collect more data, especially for local events, dining, and descriptive university questions. I would also refresh information that changes over time, such as schedules and museum display locations. My final collection round increased corpus size without substantially changing practice retrieval performance, so I would focus on filling specific evidence gaps rather than simply adding more documents.
 
 %======================================================================
 \section*{Limitations}
