@@ -15,8 +15,7 @@ in FAISS, fused with Reciprocal Rank Fusion), top 5 chunks → `google/gemma-3-2
 | Per-question length chosen by Gemma (router) | 47.08 | **44.97** | 45.11 | **39.56** | 3.35 |
 
 On the 157-question practice set (`public_evaluation_data.json`) the best short-answer system reaches F1 0.664
-(rules router) / 0.653 (prompt `G`); closed-book Gemma reaches 0.174. Full results and analysis are in the report
-and in `docs/report_notes.md`.
+(rules router) / 0.653 (prompt `G`); closed-book Gemma reaches 0.174. Full results and analysis are in the report.
 
 ## Repository layout
 
@@ -45,7 +44,6 @@ src/
   eval_answers.py  SQuAD-style EM / F1 / recall / ROUGE-L on the practice set
   route_answers.py choose the short or the sentence answer per question (rules or LLM router)
 babel/             Slurm scripts used on CMU's Babel cluster (GPU jobs)
-docs/              data inventory and running notes for the report
 results/           retrieval and answer evaluation tables
 outputs/           generated answers (answers.json, details.jsonl with retrieved chunks, config.json)
 submissions/       leaderboard submission files
@@ -81,7 +79,7 @@ Face token with the Gemma licence accepted (`HF_TOKEN_PATH`); Qwen2.5-7B fits on
 ```
 
 Some sites block scripts (pittsburghpa.gov, Heinz History Center, Britannica, PPG Paints Arena); their pages were
-saved by hand into `data/raw/manual/`. `docs/data_inventory.md` lists every source.
+saved by hand into `data/raw/manual/`.
 
 **2. Chunk and index**
 
