@@ -1,4 +1,4 @@
-% ==================== Methods and evaluation ====================
+% Bibliography for the HW2 report. Only entries cited in report.tex appear in the PDF.
 
 @misc{lewis2021rag,
   title = {Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks},
@@ -57,8 +57,6 @@
   note = {Accessed October 25, 2026}
 }
 
-% ==================== Embeddings and reranking ====================
-
 @inproceedings{reimers2019sbert,
   title = {Sentence-{BERT}: Sentence Embeddings
            using Siamese {BERT}-Networks},
@@ -85,6 +83,7 @@
 
 @misc{bgeModels,
   title = {{BGE English Embedding Models, Version 1.5}},
+  year = {2023},
   author = {{Beijing Academy of Artificial Intelligence}},
   howpublished = {Hugging Face model cards},
   url = {https://huggingface.co/BAAI/bge-small-en-v1.5},
@@ -93,6 +92,7 @@
 
 @misc{bgeReranker,
   title = {{bge-reranker-base}},
+  year = {2023},
   author = {{Beijing Academy of Artificial Intelligence}},
   howpublished = {Hugging Face model card},
   url = {https://huggingface.co/BAAI/bge-reranker-base},
@@ -101,13 +101,12 @@
 
 @misc{minilmModel,
   title = {{all-MiniLM-L6-v2}},
+  year = {2022},
   author = {{Sentence Transformers}},
   howpublished = {Hugging Face model card},
   url = {https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2},
   note = {Accessed October 25, 2026}
 }
-
-% ==================== Readers and inference ====================
 
 @misc{gemma2025,
   title = {{Gemma 3 Technical Report}},
@@ -139,8 +138,6 @@
   url = {https://arxiv.org/abs/2309.06180}
 }
 
-% ==================== Data collection and processing ====================
-
 @inproceedings{barbaresi2021trafilatura,
   title = {Trafilatura: A Web Scraping Library and Command-Line
            Tool for Text Discovery and Extraction},
@@ -159,8 +156,9 @@
   title = {{Beautiful Soup}},
   author = {Leonard Richardson},
   howpublished = {Software documentation},
-  url = {https://www.crummy.com/software/BeautifulSoup/},
-  note = {Accessed October 25, 2026}
+  year = {2026},
+  note = {Version 4.15.0; accessed October 25, 2026},
+  url = {https://www.crummy.com/software/BeautifulSoup/}
 }
 
 @misc{pdfplumber,
@@ -188,4 +186,37 @@
   year = {2024},
   url = {https://github.com/snowballstem/pystemmer},
   note = {Accessed October 25, 2026}
+}
+
+@article{robertson2009bm25,
+  title = {The Probabilistic Relevance Framework: {BM25} and Beyond},
+  author = {Stephen Robertson and Hugo Zaragoza},
+  journal = {Foundations and Trends in Information Retrieval},
+  volume = {3},
+  number = {4},
+  pages = {333--389},
+  year = {2009},
+  doi = {10.1561/1500000019}
+}
+
+@misc{touvron2023llama2,
+  title         = {Llama 2: Open Foundation and Fine-Tuned Chat Models},
+  author        = {Hugo Touvron and Louis Martin and Kevin Stone and others},
+  year          = {2023},
+  eprint        = {2307.09288},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2307.09288}
+}
+
+@misc{vu2023freshllms,
+  title         = {FreshLLMs: Refreshing Large Language Models with Search Engine Augmentation},
+  author        = {Tu Vu and Mohit Iyyer and Xuezhi Wang and Noah Constant and Jerry Wei
+                   and Jason Wei and Chris Tar and Yun-Hsuan Sung and Denny Zhou
+                   and Quoc Le and Thang Luong},
+  year          = {2023},
+  eprint        = {2310.03214},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2310.03214}
 }

@@ -1,0 +1,50 @@
+% Pipeline figure (TikZ). Included from report.tex via \input{assets/pipeline}.
+% Top row: offline indexing. Bottom rows: answering one question.
+\begin{figure}[!ht]
+  \centering
+  \resizebox{\columnwidth}{!}{%
+  \begin{tikzpicture}[
+      box/.style  = {draw, rounded corners=2pt, thick, align=center, font=\small,
+                     minimum height=11mm, text width=24mm, inner sep=2pt},
+      data/.style = {box, fill=gray!12},
+      ret/.style  = {box, fill=blue!10},
+      fuse/.style = {box, fill=orange!18},
+      read/.style = {box, fill=green!12},
+      arr/.style  = {-{Stealth[length=2mm]}, thick},
+      lane/.style = {font=\scriptsize\itshape, gray!80!black, anchor=west}
+    ]
+    % Offline indexing
+    \node[data] (src)   at (0,0)   {Web pages, PDFs,\\Wikipedia, feeds};
+    \node[data] (clean) at (3.3,0) {Extract + clean\\36,142 docs};
+    \node[data] (chunk) at (6.6,0) {Fixed chunks\\200 w, 40 overlap\\68,210 chunks};
+
+    % Answering a question
+    \node[box]  (q)     at (0,-3.25)    {Question};
+    \node[ret]  (bm25)  at (3.3,-2.60) {BM25\\top 100};
+    \node[ret]  (dense) at (3.3,-3.90) {BGE-small\\+ FAISS, top 100};
+    \node[fuse] (rrf)   at (6.6,-3.25)  {RRF fusion\\$\rightarrow$ top 5 chunks};
+    \node[read] (gem)   at (3.3,-5.45)  {Gemma-3-27B-it\\reader (prompt)};
+    \node[box]  (ans)   at (6.6,-5.45)  {Answer};
+
+    % Lane labels and frames
+    \node[draw, dashed, gray, rounded corners, inner sep=2.5mm, fit=(src)(chunk)] (f1) {};
+    \node[lane] at ($(f1.north west)+(0,0.18)$) {Indexing (once)};
+    \node[draw, dashed, gray, rounded corners, inner sep=2.5mm, fit=(q)(bm25)(dense)(rrf)(gem)(ans)] (f2) {};
+    \node[lane, anchor=north east] at ($(f2.south east)+(0,-0.05)$) {Answering (per question)};
+
+    % Edges
+    \draw[arr] (src) -- (clean);
+    \draw[arr] (clean) -- (chunk);
+    \draw[arr, gray] (chunk.south) -- ++(0,-0.75) -| node[pos=0.25, below, font=\scriptsize] {BM25 + FAISS indexes} (bm25.north);
+    \draw[arr] (q.east) -- ++(0.35,0) |- (bm25.west);
+    \draw[arr] (q.east) -- ++(0.35,0) |- (dense.west);
+    \draw[arr] (bm25.east) -- ++(0.35,0) |- (rrf.west);
+    \draw[arr] (dense.east) -- ++(0.35,0) |- (rrf.west);
+    \draw[arr] (rrf.south) -- ++(0,-0.95) -| (gem.north);
+    \draw[arr] (q.south) |- (gem.west);
+    \draw[arr] (gem) -- (ans);
+  \end{tikzpicture}%
+  }
+  \caption{End-to-end pipeline of my system.}
+  \label{fig:pipeline}
+\end{figure}
