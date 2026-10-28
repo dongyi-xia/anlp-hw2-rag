@@ -1,0 +1,13 @@
+{
+  "name": "route",
+  "closed_book": true,
+  "prompt": "Q",
+  "model": "google/gemma-3-27b-it",
+  "embed_model": "BAAI/bge-small-en-v1.5",
+  "today": "October 24, 2026",
+  "questions": "hw2-public/test_set_day_3.json",
+  "n_questions": 250,
+  "max_tokens": 64,
+  "temperature": 0.0,
+  "run_date": "2026-10-28"
+}
