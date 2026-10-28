@@ -43,11 +43,13 @@ src/
   generate.py      retrieval + LLM answer generation (vLLM), prompt variants, closed-book baseline
   eval_answers.py  SQuAD-style EM / F1 / recall / ROUGE-L on the practice set
   route_answers.py choose the short or the sentence answer per question (rules or LLM router)
+  make_system_outputs.py build the test-set submission folder and zip
+  report_tables.py extra tables for the report -> results/report_tables.md
 babel/             Slurm scripts used on CMU's Babel cluster (GPU jobs)
 results/           retrieval and answer evaluation tables
-outputs/           generated answers (answers.json, details.jsonl with retrieved chunks, config.json)
+outputs/           generated answers (answers.json, config.json; details.jsonl with retrieved chunks is not committed)
 submissions/       leaderboard submission files
-system_outputs/    test-set outputs (system_output_{1,2,3}.json)
+report/            report source (ACL template) and report.pdf
 ```
 
 ## Setup
@@ -106,7 +108,8 @@ python -m src.generate --questions hw2-public/public_evaluation_data.json --out 
 ```
 
 Prompt variants (`src/generate.py`): `base` short answer; `G` short answer, never refuse (a remaining refusal is
-replaced by a closed-book guess); `LG` one 8-20 word sentence, never refuse; `MG` 3-10 word phrase; `A` length
+replaced by a closed-book guess); `LG` one 8-20 word sentence, never refuse; `MG` 3-10 word phrase; `XG` one or two
+sentences of 20-35 words; `A` length
 rule; `B` format rules; `C` few-shot examples; `D` retry on refusal; `Q` classify the question as SHORT / LONG.
 
 **5. Score and route**
@@ -123,6 +126,14 @@ rule; `B` format rules; `C` few-shot examples; `D` retry on refusal; `Q` classif
 
 ```bash
 .venv/bin/python -m src.make_system_outputs --questions hw2-public/test_questions.json
+```
+
+For a late-day test set, pass the questions file and an output folder to the job, then to the builder. The submitted
+outputs come from the day-3 test set:
+
+```bash
+sbatch --export=ALL,Q=test_set_day_3.json,OUT=outputs/test_day3_gemma27b babel/run_test.sbatch
+.venv/bin/python -m src.make_system_outputs --questions hw2-public/test_set_day_3.json --run outputs/test_day3_gemma27b
 ```
 
 `system_output_1.json` = `LG` (one sentence), `system_output_2.json` = Gemma-routed, `system_output_3.json` = `G`
