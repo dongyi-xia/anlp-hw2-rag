@@ -8,6 +8,7 @@ Each file is {"<id>": "<answer>", ...} for every test question (no andrewid fiel
 a non-empty answer, then zips dongyix/ into dongyix.zip (report.pdf is never included).
 
 Usage:  python -m src.make_system_outputs --questions hw2-public/test_questions.json
+        python -m src.make_system_outputs --questions hw2-public/test_set_day_3.json --run outputs/test_day3_gemma27b
 """
 import argparse
 import json
@@ -16,14 +17,15 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN = ROOT / "outputs" / "test_gemma27b"
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--questions", required=True)
+    ap.add_argument("--run", default="outputs/test_gemma27b", help="output folder of babel/run_test.sbatch")
     ap.add_argument("--andrewid", default="dongyix")
     args = ap.parse_args()
+    RUN = ROOT / args.run
 
     ids = [str(q["id"]) for q in json.load(open(args.questions))]
     routed = RUN / "routed"
