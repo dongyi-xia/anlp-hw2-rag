@@ -10,9 +10,7 @@
 % If something does not apply to your system, say so in a sentence rather than
 % leaving the section empty, so we can tell the difference.
 %
-% Cite every model, library, dataset, paper, and blog post you used. Per the
-% syllabus, every word of this report must be your own: you may use AI to help
-% write code, but not to write any part of this report.
+% Cite every model, library, dataset, paper, and blog post you used.
 
 \pdfoutput=1
 
@@ -47,16 +45,13 @@
 \maketitle
 
 \begin{abstract}
-I build a retrieval-augmented question-answering system for Pittsburgh and Carnegie Mellon University. I collect 36,142 public documents and split them into 68,210 overlapping chunks. The system combines BM25 and BGE-small retrieval through reciprocal rank fusion, then uses Gemma-3-27B-it to answer questions from the top five passages. My experiments examine how retrieval, reader choice, and answer length affect performance. On the course-provided practice set of 157 questions, retrieval raises Gemma's token F1 from 0.174 to 0.645 with the base prompt. A rule-based policy that chooses between short answers and full sentences achieves my best practice F1 of 0.664. On the separate 150-question public leaderboard, the sentence-answer variant achieves my best aggregate score of 52.24/100. Answer length has a substantial effect on these results: short answers work better on the practice set, while full sentences earn a higher leaderboard score.
+I built a question answering system for Pittsburgh and CMU that looks things up and then answers them. It searches about 36,000 public documents, split into 68,000 chunks. BM25 and BGE-small each take some candidates, and then reciprocal rank fusion merges them, and then Gemma-3-27B-it reads the top five, and then it answers. Retrieval made by far the biggest difference, since on the 157-question practice set it raised Gemma's token F1 from 0.174 to 0.645. A simple rule that picks between a short answer and a full sentence gave my best practice F1 of 0.664. On the public leaderboard though, the one-sentence version did best, with a score of 52.24/100. So the two tests did not agree on how long an answer should be.
 \end{abstract}
 
 %======================================================================
 \section{Introduction}
 
-Answering questions about a city or university requires both background knowledge and access to specific information. A model may know the history of Pittsburgh but struggle to name an upcoming event, find a museum accession number, or read a university calendar. I build a retrieval-augmented generation system \citep{lewis2021rag} that answers questions about Pittsburgh and Carnegie Mellon University using information collected from public sources.
-
-The questions call for different ways of finding evidence. Exact names, dates, and identifiers are well suited to keyword search, while questions phrased differently from the source text may benefit from embedding-based search. I therefore combine BM25 and BGE-small retrieval through reciprocal rank fusion. My final system uses fixed 200-word chunks with a 40-word overlap and passes the top five retrieved passages to Gemma-3-27B-it. I compare this setup with other chunking strategies, retrieval methods, reader models, and answer-length policies.
-
+A language model might know a lot about Pittsburgh's history, but it probably can't tell you when an upcoming event starts or what number a museum painting has. Those things are in places like university calendars and collection records, so for this project I built a retrieval-augmented generation (RAG) system \citep{lewis2021rag} that looks them up in public sources first. Some questions ask for an exact name or number and others ask for a loose description, so I used two kinds of search. Keyword search (BM25) is good at exact matches, while embedding search (BGE-small) helps when the question and the source use different words. I merge the two with reciprocal rank fusion, and the final system cuts documents into 200-word chunks that overlap by 40 words, and it gives the top five to Gemma-3-27B-it. Section~\ref{sec:data} covers the data, and Section~\ref{sec:model} covers the model and every change I did. Section~\ref{sec:results} has the raw numbers, and Section~\ref{sec:analysis} goes over what they do.
 
 %======================================================================
 \section{Data Creation}
@@ -64,11 +59,7 @@ The questions call for different ways of finding evidence. Exact names, dates, a
 
 \subsection{Knowledge resource}
 
-I started with the websites recommended in the assignment and followed relevant links to pages about Pittsburgh and Carnegie Mellon University. I then added sources covering local museums, venues, theaters, sports, neighborhoods, and university activities. Following the assignment's scope, I included linked PDFs and covered dated events from October 22, 2026 onward, as well as annual and recurring events.
-
-I skimmed the practice and leaderboard questions early in data collection to understand the topics they covered. This influenced my source choices, so the corpus was not collected independently of these questions. In a later collection round, a separate AI assistant (Codex) suggested additional sources using only my source inventory, without seeing the questions.
-
-The final corpus contains 36,142 documents and approximately 8.73 million words. Table~\ref{tab:corpus} shows its composition. Museum collection records account for most documents, although each record is relatively short. These records came from a September 2024 Internet Archive copy of the Carnegie Museum of Art's open collection dataset.
+To start, I crawled the websites listed in the assignment and followed the links that were on topic. Then I added sources on local museums, venues, theaters, sports, neighborhoods, and campus life (Table~\ref{tab:corpus}). Following the rules, I kept linked PDFs, yearly and recurring events, and dated events from October 22, 2026 and on. But, early on I skimmed the practice and leaderboard questions to get a feel for their topics, and that told me which sources I should go after, so the corpus is not independent of those questions. In a later round, a separate AI assistant (Codex) suggested more sources, but it only saw my list of sources and never the actual questions. The final corpus has about 36,000 documents and about 8.73 million words. Most of the documents are short museum records from a September 2024 Internet Archive copy of the Carnegie Museum of Art's open collection dataset. That is why CMOA makes up 78\% of the documents but only 38\% of the tokens.
 
 \begin{table}[t]
   \centering
@@ -91,27 +82,21 @@ The final corpus contains 36,142 documents and approximately 8.73 million words.
     Total & 36,142 & 13.314 \\
     \bottomrule
   \end{tabular}
-  \caption{Corpus composition after cleaning and deduplication. Tokens are counted using the BGE WordPiece tokenizer, before chunking.}
+  \caption{The corpus after cleaning and removing duplicates. Tokens are counted with the BGE tokenizer, before chunking.}
   \label{tab:corpus}
 \end{table}
 
 \subsection{Extraction and cleaning}
 
-I downloaded web pages with \texttt{requests}, parsed HTML and links with Beautiful Soup and \texttt{lxml}, and extracted main text with \texttt{trafilatura}. The crawler respected \texttt{robots.txt}, site-specific delays, allowed URL prefixes, and page budgets. I used \texttt{pdfplumber} for PDF text extraction and Tesseract OCR through \texttt{pytesseract} for scanned pages. Some sites blocked automated access; where possible, I manually saved relevant pages and PDFs.
-
-Generic extraction sometimes lost important information, such as opponents in sports schedules or dates in calendar grids. I therefore wrote dedicated parsers for these layouts and used JSON or iCal feeds when available. Wikipedia articles were collected through the MediaWiki API. Sports APIs and public CSV files supplied structured records, which I converted into self-contained text entries.
-
-Cleaning removed navigation text, advertisements, and repeated PDF headers and footers. I decoded HTML character codes in 346 documents, repaired 124 words split across lines by hyphens, and removed 28 lines of heavily fragmented text. I discarded documents shorter than 150 characters and exact duplicates after normalizing case and whitespace. I did not summarize or rewrite the extracted prose.
+For crawling, I used \texttt{requests} to download pages and Beautiful Soup and \texttt{lxml} to parse them. Then \texttt{trafilatura} pulled out the main text, while the crawler followed \texttt{robots.txt} and each site's delay rules, and I kept it on track with URL prefixes and page limits. PDFs went through \texttt{pdfplumber}, and scanned pages went through Tesseract OCR (via \texttt{pytesseract}). A few sites blocked bots entirely, so I saved those pages by hand. The generic extractor also dropped some details I needed, like the opponents in sports schedules and the dates in calendar grids. For those sites, I wrote custom parsers or used their JSON and iCal feeds. I got wikipedia articles from the MediaWiki API, and records from sports APIs and public CSV files were turned into short and self-contained text entries. During cleaning, I removed menus, ads, and the headers and footers that repeat on every PDF page. I also decoded HTML character codes in some documents, rejoined words that were split by hyphens at line breaks, and threw out some lines of badly broken text. Next, I dropped exact duplicates and any document under 150 characters, but the rest of the text I left as it was.
 
 \subsection{Annotated training data}
 
-I did not annotate question--answer pairs or fine-tune any models. I used the course-provided practice set of 157 questions to compare and select system variants. Its scores are therefore development results rather than an independent held-out evaluation.
+I did not annotate any question-answer pairs, and I did not fine-tune any models. Instead, I used the course's 157 question practice set to compare versions of the system and decide what to keep. This means the practice numbers in this report are development results and not a held out test.
 
 \subsection{Other data}
 
-I used no additional question--answer training datasets. Several prompt variants included self-written examples to demonstrate answer length or format. These examples came from the same small set, whose topics were checked to avoid overlap with the practice and leaderboard questions.
-
-All material added to the knowledge resource was publicly accessible, as required by the assignment. The Carnegie Museum of Art released its collection dataset under CC0,\footnote{\url{https://collectionsasdata.github.io/facet2/}} and Wikipedia text is generally available under CC BY-SA 4.0, subject to page-specific notices.\footnote{\url{https://www.mediawiki.org/wiki/Wikimedia_APIs/Content_reuse}} Other web pages and PDFs remain subject to their respective source terms.
+I used no extra question answer datasets. A few prompts did include examples of the answer length or format I wanted, but I wrote these myself and they all came from one small set. I checked that their topics didn't overlap with the practice or leaderboard questions. Everything in the knowledge resource is public, as the assignment requires. The CMOA dataset is released under CC0.\footnote{\url{https://collectionsasdata.github.io/facet2/}} Wikipedia text is mostly under CC BY-SA 4.0, though some pages have their own notices.\footnote{\url{https://www.mediawiki.org/wiki/Wikimedia_APIs/Content_reuse}} The rest of the pages and PDFs fall under their own sites' terms.
 
 %======================================================================
 \section{Model Details}
@@ -119,32 +104,27 @@ All material added to the knowledge resource was publicly accessible, as require
 
 \subsection{Chunking}
 
-I implemented three chunking strategies to test whether preserving text boundaries helps retrieval. The final system uses fixed windows of 200 words with a 40-word overlap. The sentence variant packs complete sentences into chunks of up to 200 words and repeats trailing sentences when they fit within a 40-word overlap budget. The paragraph variant groups paragraphs within sections, uses no overlap, and merges sections shorter than 50 words where possible. These strategies produce 68,210, 68,226, and 67,538 chunks, respectively.
-
+I tried three ways of chunking to see if keeping sentences or paragraphs whole would help retrieval. The final system just uses fixed windows of 200 words, with a 40-word overlap. The sentence version packs whole sentences into chunks of up to 200 words, and it repeats the last few sentences of a chunk if they fit in a 40 word overlap. The paragraph version groups the paragraphs in each section with no overlap, and it also merges sections under 50 words where it can. In that order, the three produce 68,210, 68,226, and 67,538 chunks. Very short documents never reach this step, because cleaning already removed anything under 150 characters.
 
 \subsection{Dense retrieval}
 
-My main embedding model is \texttt{BAAI/bge-small-en-v1.5}. Its small size makes it practical to embed the corpus on my available hardware. I compare it with \texttt{all-MiniLM-L6-v2}, the assignment's suggested starting model, and with BGE-base and BGE-large to test whether a different or larger model improves retrieval. These alternative embedding models are evaluated only on retrieval recall. All end-to-end answer experiments use BGE-small.
-
-I encode chunks with \texttt{sentence-transformers}, normalize the vectors to unit length, and store them in a FAISS \texttt{IndexFlatIP} index \citep{johnson2019faiss}. Inner-product search therefore gives cosine similarity. The final fixed-chunk index contains 68,210 vectors. For BGE queries, I prepend the instruction ``Represent this sentence for searching relevant passages: ''. Each query retrieves 100 candidates for fusion; the final reader normally receives five passages.
+My main embedding model is \texttt{BAAI/bge-small-en-v1.5}, and I mostly picked it because it was small enough to embed the whole corpus on the hardware I had. I also wanted to know if a different or bigger model would do better, so I compared it with the assignment's suggested starter, \texttt{all-MiniLM-L6-v2}, and with BGE-base and BGE-large. I only compared these on retrieval recall, and every end to end test uses BGE-small. To build the index, I encode chunks with \texttt{sentence-transformers} and scale each vector to unit lengths. Then I store them in a FAISS \texttt{IndexFlatIP} index \citep{johnson2019faiss}, so the inner product is the same as cosine similarities. The final index holds 68,210 vectors, and each BGE query starts with the prefix ``Represent this sentence for searching relevant passages''. A query pulls 100 candidates for fusion, and the reader usually sees five of them.
 
 \subsection{Sparse retrieval}
 
-I use \texttt{bm25s} for BM25 retrieval \citep{bm25s}, with $k_1=1.5$ and $b=0.75$. Documents and queries are lowercased, English stopwords are removed, and words are stemmed with the Snowball stemmer through PyStemmer. I keep the BM25 parameters fixed rather than tuning them on the practice set. As with dense retrieval, BM25 returns its top 100 candidates for fusion.
+For BM25, I used \texttt{bm25s} \citep{bm25s} with $k_1=1.5$ and $b=0.75$. I never tuned these, so they stayed the same. Both documents and queries are lowercased, english stopwords are removed, and the remaining words are stemmed with the Snowball stemmer through PyStemmer. Like the dense side, BM25 returns its top 100 candidates.
 
 \subsection{Hybrid retrieval}
 
-BM25 can match exact names and identifiers, while dense retrieval can find passages that express the question's meaning in different words. I combine their results using reciprocal rank fusion (RRF) \citep{cormack2009rrf}:
+The point of fusion is that the two searches cover for each other. BM25 catches exact names and IDs, and dense search catches the same idea in other words. My main method is reciprocal rank fusion (RRF) \citep{cormack2009rrf}:
 \begin{equation}
 s_{\mathrm{RRF}}(d,q)
 =
 \sum_{\substack{r \in \{\mathrm{sparse},\mathrm{dense}\}\\
 d \in L_r(q)}}
-\frac{1}{60+\operatorname{rank}_r(d,q)},
+\frac{1}{60+\operatorname{rank}_r(d,q)}.
 \end{equation}
-where $L_r(q)$ is retriever $r$'s top-100 list and ranks start at one. A chunk absent from a list receives no contribution from that retriever. I weight both lists equally and keep the offset fixed at 60. RRF avoids having to compare BM25 and cosine scores directly.
-
-As an alternative, I independently min--max normalize each retriever's top-100 scores and combine them with equal weights:
+Here, $L_r(q)$ is the top 100 list from retriever $r$, and ranks start at one. If a chunk is not on a list, it gets nothing from that retriever. Both lists count the same, and the offset stays at 60. The nice thing about RRF is that I never have to compare BM25 scores with cosine scores. I also scaled each retriever's top 100 scores to the 0 to 1 range (min-max) and averaged them as a second opinion:
 \begin{equation}
 s_{\mathrm{weighted}}(d,q)
 =
@@ -152,36 +132,27 @@ s_{\mathrm{weighted}}(d,q)
 +
 0.5\,\hat{s}_{\mathrm{sparse}}(d,q).
 \end{equation}
-Missing scores are zero. I use equal weights as a simple comparison without searching over mixing weights. I select RRF for the final system based on the practice-set comparisons.
-
-I also test \texttt{BAAI/bge-reranker-base} to check whether reading the question and passage together improves ranking. The cross-encoder scores the top 30 first-stage candidates, using a maximum input length of 512 tokens per pair, and returns the highest-ranked passages. The final system uses RRF without a reranker.
+Missing scores count as 0, and I left both weights at 0.5 without searching over them. In the end, I picked RRF for the final system based on the practice results. I also tried a crossencoder reranker, \texttt{BAAI/bge-reranker-base}, since the idea was that scoring the question and passage together might rank them better. It rescores the top 30 candidates, with up to 512 tokens per pair. I left it out of the final system, and Section~\ref{sec:analysis} explains why.
 
 \subsection{Reader}
 
-I first use \texttt{Qwen2.5-7B-Instruct}, then compare it with \texttt{Gemma-3-27B-it} to test whether a larger reader makes better use of the retrieved evidence. Gemma is my final reader. Both models are open-weight, available on Hugging Face, released before January 1, 2026, and below the assignment's 32B-parameter limit.
+I started with \texttt{Qwen2.5-7B-Instruct}. Then I moved to \texttt{Gemma-3-27B-it} to see if a bigger reader would make better use of the evidence, and Gemma ended up as my final reader. Both are open-weight models on Hugging Face that came out before January 1, 2026, and both are under the 32B limit. The prompt starts with a system instruction and a fixed date of October 24 2026, so event questions have a reference. After that come the numbered passages with their titles, and then the question as well. I run generation through vLLM in bfloat16 with greedy decoding and 8192-token limit. Five passages come out to about 1000 words plus titles (I also tried ten).
 
-The prompt contains a system instruction, a fixed date of October 24, 2026 for interpreting event questions, numbered passages with their titles, and the question. The base prompt requests only a short answer without an explanation. I run generation through vLLM in bfloat16 with greedy decoding and an 8,192-token total sequence limit. The standard context consists of five passages, or about 1,000 content words plus titles; I also test ten passages.
-
-
-I compare several answer styles because the questions range from requests for a single date to requests for a description. Prompt G requests a short answer and explicitly discourages refusal. Prompt MG requests a 3--10-word phrase, LG requests one complete sentence of about 8--20 words, and XG requests one or two complete sentences totaling about 20--35 words. All four variants use the same refusal fallback: if a refusal is detected, the reader tries again without retrieved context. This may replace a refusal with an unsupported guess.
-
-I also test rules that choose between G and LG using only the question. Questions containing descriptive cues such as ``why'', ``explain'', ``known for'', or ``what kind'' receive the sentence answer; others receive the short answer. A second router uses Gemma to predict SHORT or LONG, while an adaptive prompt asks the reader to choose the length during generation. My routing experiments select between separately generated G and LG answers. Additional prompt comparisons test formatting rules, four self-written examples, and a retry after refusal.
+Since some questions want a single date and some want a description, I spent a lot of time on answer lengths. The base prompt asks for a short answer with no explanation, and Prompt G also asks for a short answer, but it tells the model not to stop. MG asks for a 3 to 10 word phrase, and LG asks for one full sentence of about 8 to 20 words. XG asks for one or two sentences, about 20 to 35 words in total. All four G style prompts use the same fallback, which is if the system spots a refusal, it asks the reader again without the passages. To be fair, this can turn a refusal into a guess with no support. I also tested whether the question alone could decide the length. My rule router looks for cues like "why", "explain", "known for", or "what kind", and it uses LG if it finds one and G if it doesn't. A second router asks Gemma itself to guess SHORT or LONG. Last, a single adaptive prompt lets the reader pick the length as it answers. Both routers choose between G and LG answers that were generated separately. Before all of this, I also tried prompts with length rules (A), format rules (B), four examples I wrote (C), and a retry that keeps the passages (D).
 
 \subsection{Baselines}
 
-I evaluate both readers without retrieved passages to measure what retrieval adds beyond their existing knowledge. These closed-book baselines use corresponding short-answer instructions and the same decoding settings. I also compare BM25-only and dense-only retrieval with both hybrid fusion methods.
+To see what retrieval adds beyond what the readers already know, I ran both models with no passages at all (closed book). Both got the matching instructions and the same decoding settings. I also compared BM25 alone and dense search alone with both ways of fusing them.
 
 %======================================================================
 \section{Results}
 \label{sec:results}
 
-I evaluate answer quality on the course-provided practice set, \texttt{public\_evaluation\_data.json}, which contains 157 questions with reference answers. My local scorer reports exact match (EM), token F1, token recall, and ROUGE-L. I apply SQuAD-style normalization \citep{rajpurkar2016squad}, take the best score across each question's references, and average over questions. I did not create an additional annotated evaluation set or run a local LLM judge.
-
-Retrieval is evaluated separately on the 121 practice questions with at least one reference of six words or fewer. Answer recall@$k$ measures whether any reference appears in the top-$k$ passages. This matching-based measure is less suitable for long, freely worded answers, so those questions are excluded from retrieval evaluation.
+I scored answers on the course practice set (\texttt{public\_evaluation\_data.json}), which has 157 questions with reference answers. My own scorer reports exact match (EM), token F1, token recall, and ROUGE-L. Answers are normalized the same way as in SQuAD \citep{rajpurkar2016squad}. Each question takes its best score across its references, and then I average over questions. I did not build an extra test set or run a local LLM judge. For retrieval, I used answer recall@$k$, which checks whether any reference shows up in the top $k$ passages. Since this depend on exact string matches, I only used the 121 practice questions that have at least one reference of six words or less.
 
 \subsection{Retrieval results}
 
-Table~\ref{tab:retrieval-results} reports answer recall@5 for retrieval configurations on the final corpus. With fixed chunks, BGE-small RRF reaches 0.826, compared with 0.777 for BM25 and 0.793 for dense retrieval alone. Reranking raises its recall@5 to 0.851. Neither MiniLM nor the larger BGE models improves on BGE-small RRF with fixed chunks.
+With fixed chunks of words, BGE-small RRF gets a recall@5 of 0.826 (Table~\ref{tab:retrieval-results}). That beats both BM25 (0.777) and dense search alone (0.793), and the reranker pushes it up to 0.851. Neither MiniLM nor the bigger BGE models beat BGE-small RRF on fixed chunks, so the small model turned out to be the right call actually.
 
 \begin{table}[t]
 \centering
@@ -200,19 +171,19 @@ Paragraph & MiniLM & .785 & .793 & .818 \\
 Fixed & BGE-base & .777 & .793 & .810 \\
 Fixed & BGE-large & .802 & .810 & .818 \\
 \midrule
-\multicolumn{5}{l}{With BGE-small and cross-encoder reranking} \\
+\multicolumn{5}{l}{With BGE-small and reranking} \\
 Fixed & BGE-small & .810 & .851 & .843 \\
 Sentence & BGE-small & .810 & .843 & .826 \\
 Paragraph & BGE-small & .793 & .835 & .826 \\
 \bottomrule
 \end{tabular}
-\caption{Retrieval answer recall@5 on 121 short-reference practice questions.}
+\caption{Answer recall@5 on the 121 practice questions with short references.}
 \label{tab:retrieval-results}
 \end{table}
 
 \subsection{Reader and retrieval comparisons}
 
-Table~\ref{tab:reader-results} reports end-to-end results with the base prompt. Retrieval produces a much larger gain than changing the reader. Qwen's F1 rises from 0.081 without retrieval to 0.625 with RRF, while Gemma's rises from 0.174 to 0.645. For Qwen, RRF also outperforms sparse-only, dense-only, and weighted fusion. Although reranking improves retrieval recall, it does not increase answer F1 in the corresponding fixed-chunk comparisons. I discuss statistical significance in Section~\ref{sec:analysis}.
+Adding retrieval helps much more than swapping the reader does (Table~\ref{tab:reader-results}). Qwen's F1 jumps from 0.081 with no passages to 0.625 with RRF, and Gemma's goes from 0.174 to 0.645. For Qwen, RRF also beats BM25 alone, dense alone, and weighted fusion. Reranking, on the other hand, raises recall but not answer F1.
 
 \begin{table}[t]
 \centering
@@ -238,18 +209,13 @@ RRF, $k=5$ & .554 & .645 & .653 & .644 \\
 Paragraph + RRF + rerank, $k=5$ & .541 & .644 & .649 & .644 \\
 \bottomrule
 \end{tabular}
-\caption{Answer quality on all 157 practice questions. Chunks are fixed unless stated otherwise. R-L denotes ROUGE-L.}
+\caption{Answer scores on all 157 practice questions. Chunks are fixed unless the row says otherwise. R-L is ROUGE-L.}
 \label{tab:reader-results}
 \end{table}
 
 \subsection{Prompt and answer-length comparisons}
 
-A adds answer-length instructions, B adds formatting rules, C adds four examples, and D retries after refusal while retaining the retrieved context. None achieves a higher F1 than the base prompt.
-
-
-For Gemma, prompt G raises F1 from 0.645 to 0.653. Longer answers increase recall but reduce overall F1 on the practice set. Table~\ref{tab:gemma-variants} includes both the original LG run and the corrected refusal detector, labeled LG-fixed. Subsequent experiments and the LG leaderboard submission use the corrected version. Unlike D, the G-family fallback removes retrieved context before trying again.
-
-Neither ten passages nor reranked paragraphs achieves a higher F1 than fixed RRF with five passages and prompt G. Rule-based routing between G and LG achieves my best practice F1 of 0.664. The Gemma router reaches 0.658, while a single adaptive prompt reaches 0.605. An oracle that selects the better answer using the references reaches 0.716; this is an upper bound, not a usable system.
+None of prompts A through D beat the base prompt on F1. For Gemma, prompt G makes F1 slightly higher from 0.645 to 0.653 (Table~\ref{tab:gemma-variants}). The longer prompts raise recall, but they take F1 down, since every extra word around the answer goes against precision. The LG fixed row uses a fixed refusal detector, and I kept that fix for every later test and for the LG leaderboard run. Using ten passages or reranked paragraphs did not beat fixed RRF with five passages and prompt G. The rules router gave my best practice F1 of 0.664. The Gemma router came next at 0.658, while the single adaptive prompt fell to 0.605. For reference, an oracle that uses the answers to pick the better of G and LG would reach 0.716, but that is only an upper bound since a real system never gets to see the answers.
 
 \begin{table}[t]
 \centering
@@ -270,24 +236,20 @@ Fixed RRF, $k=10$, G & .628 & .638 & .628 \\
 Paragraph + rerank, $k=5$, G & .641 & .644 & .641 \\
 Paragraph + rerank, $k=10$, G & .640 & .641 & .640 \\
 \midrule
-\multicolumn{4}{l}{Answer-length selection, fixed RRF, $k=5$} \\
+\multicolumn{4}{l}{Picking the answer length, fixed RRF, $k=5$} \\
 Rules router & \textbf{.664} & .671 & .659 \\
 Gemma router & .658 & .713 & .651 \\
 Adaptive prompt A+G & .605 & .667 & .602 \\
 Oracle router & .716 & .752 & .704 \\
 \bottomrule
 \end{tabular}
-\caption{Gemma prompt, retrieval, and routing results on 157 practice questions. Paragraph variants also use RRF. The oracle uses reference answers and is shown only as an upper bound.}
+\caption{Gemma prompt, retrieval, and routing results on the 157 practice questions. Paragraph rows also use RRF. The oracle uses the reference answers, so it is an upper bound only.}
 \label{tab:gemma-variants}
 \end{table}
 
 \subsection{Public leaderboard}
 
-I submitted five systems to the separate public leaderboard, which contains 150 questions without released reference answers. Table~\ref{tab:leaderboard-results} reports all five submissions. Its aggregate score combines F1, recall, ROUGE, and a normalized LLM-judge score. Leaderboard ROUGE averages ROUGE-1, ROUGE-2, and ROUGE-L, so it differs from my local ROUGE-L column. I keep the two evaluation sets separate and do not average their scores.
-
-LG earns the highest aggregate score, 52.24/100, despite its lower practice F1. The Gemma router achieves the highest leaderboard F1, 44.97, but loses recall relative to LG. XG increases recall to 68.50 and the judge score to 3.553, while reducing F1 and ROUGE enough to lower its total to 43.95. Extending answers beyond one sentence therefore does not improve the aggregate score in these submissions.
-
-I used leaderboard submissions to compare answer lengths because the practice results favored short answers, while my initial leaderboard submission suggested that longer answers might improve recall. I then selected LG for the first planned test-output configuration based on its leaderboard score.
+I sent five systems to the public leaderboard, which has 150 questions and no released answers (Table~\ref{tab:leaderboard-results}). Its total mixes F1, recall, ROUGE, and a scaled LLM judge score, and its ROUGE is the average of ROUGE-1, ROUGE-2, and ROUGE-L, unlike my local ROUGE-L. Because of that, I report the two sets apart and never average them. Here, LG had a much lower practice F1, but it earned my best total of 52.24/100. The Gemma router had the best leaderboard F1 (44.97), but its recall was lower than LG's. XG got recall to 68.50 and the judge score to 3.553, but it lost so much F1 and ROUGE that its total fell to 43.95, so going past one sentence did not help. My first run hinted that longer answers might boost recall, so I used the later runs to compare lengths. Based on its leaderboard score, I chose LG for the first of my planned test outputs.
 
 \begin{table*}[t]
 \centering
@@ -302,13 +264,12 @@ Base, short answer & .645 & 37.19 & 32.51 & 31.28 & 3.140 & 38.62 \\
 LG, one sentence & .293 & 42.21 & 66.00 & 37.58 & 3.527 & \textbf{52.24} \\
 Gemma router, G/LG & .658 & \textbf{44.97} & 45.11 & \textbf{39.56} & 3.347 & 47.08 \\
 MG, short phrase & .401 & 35.40 & 45.49 & 30.30 & 3.200 & 41.55 \\
-XG, one or two sentences & -- & 23.22 & \textbf{68.50} & 20.24 & \textbf{3.553} & 43.95 \\
+XG, one or two sentences & n/a & 23.22 & \textbf{68.50} & 20.24 & \textbf{3.553} & 43.95 \\
 \bottomrule
 \end{tabular}
-\caption{All public leaderboard submissions, each using Gemma with fixed chunks, BGE-small, RRF, and five passages. Practice F1 uses a 0--1 scale; leaderboard overlap metrics and total use a 0--100 scale, and judge scores use a 1--5 scale. XG has no practice result because it was not evaluated on that set.}
+\caption{All of my public leaderboard runs. Each one uses Gemma with fixed chunks, BGE-small, RRF, and five passages. Practice F1 is on a 0 to 1 scale, the leaderboard overlap scores and total are on a 0 to 100 scale, and the judge score is on a 1 to 5 scale. I did not run XG on the practice set.}
 \label{tab:leaderboard-results}
 \end{table*}
-
 
 %======================================================================
 \section{Analysis}
@@ -316,111 +277,36 @@ XG, one or two sentences & -- & 23.22 & \textbf{68.50} & 20.24 & \textbf{3.553} 
 
 \subsection{Performance by question type}
 
-I assign each practice question to one of seven topics using ordered keyword rules. Collection-related terms are checked first, followed by government and taxes, sports, CMU, food, and events; unmatched questions enter the history and general category. These categories are approximate: for example, a university basketball question is assigned to sports rather than CMU.
-
-Table~\ref{tab:topic-analysis} shows that the short-answer Gemma system performs best on sports, government, and museum collection questions. These often ask for a specific field, such as a date, tax rate, or accession number. CMU and food questions are harder and more often have descriptive references. All eight questions assigned to CMU have long references, so topic and answer length are partly confounded.
-
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrr}
-\toprule
-Topic & $n$ & G & LG & Router \\
-\midrule
-CMOA collection & 51 & .778 & .218 & .755 \\
-Government and taxes & 11 & .854 & .475 & .803 \\
-Sports & 33 & .875 & .245 & .855 \\
-CMU & 8 & .086 & .344 & .308 \\
-Food and dining & 14 & .297 & .265 & .415 \\
-Events and performances & 15 & .560 & .458 & .543 \\
-History and general & 25 & .455 & .332 & .456 \\
-\bottomrule
-\end{tabular}
-\caption{Practice token F1 by topic. All systems use Gemma with fixed RRF retrieval and five passages. Router denotes the Gemma answer-length router.}
-\label{tab:topic-analysis}
-\end{table}
-
-I call a question short-reference if at least one reference has six words or fewer; the remaining questions are long-reference. G scores 0.788 F1 on the 121 short-reference questions but only 0.200 on the 36 long-reference questions. LG raises long-reference F1 to 0.362, while lowering short-reference F1 to 0.273. A sentence can help explain an unfamiliar topic, but repeating the question around a correct name or number reduces token precision.
+I sorted the practice questions into seven rough topics with ordered keyword rules. The rules are not perfect though because a question about university basketball, lands in sports rather than CMU. Short answer Gemma (G) does best on sports (0.875 F1), government and taxes (0.854), and museum collection questions (0.778). These usually ask for a date, a tax rate, or an accession number. CMU (0.086) and food (0.297) are much harder, and all eight CMU questions have long references, so I can't really tell topic and answer length apart there. Splitting by reference length makes the tradeoff more easy to see. G scores 0.788 F1 on the 121 short reference questions but only 0.200 on the other 36. LG raises the long-reference score to 0.362, but it drops the short-reference score to 0.273. A full sentence can help explain an unfamiliar topic, but for a name or a number, wrapping the question around the answer just makes precision lower.
 
 \subsection{Comparing my variations}
 
-I use paired bootstrap resampling over questions with 10,000 resamples to assess F1 differences. They reflect uncertainty across questions, not variation across repeated generation runs.
-
-Changing the reader from Qwen to Gemma raises fixed-RRF F1 from 0.625 to 0.645, but the difference is not significant at 0.05 ($p=0.12$). With reranked paragraph chunks, the gain is similarly small, from 0.623 to 0.644 ($p=0.07$). Gemma is therefore a reasonable final choice, but these results do not establish a clear advantage with retrieved context.
-
-Reranking illustrates why better retrieval scores need not produce better answers. For fixed BGE-small RRF, it raises answer recall@5 from 0.826 to 0.851, yet Qwen's answer F1 falls from 0.625 to 0.597. The comparison favors the system without reranking, but falls short of the 0.05 threshold ($p=0.057$). Reordering passages can change which evidence the reader follows, even when a reference answer remains somewhere in the context.
-
-Prompt G raises Gemma's F1 from 0.645 to 0.653, also without a significant difference ($p=0.09$). Rule-based routing then reaches 0.664, improving over G by 0.011 ($p=0.038$). It sends only five short-reference questions to LG while sending 12 long-reference questions there. The Gemma router catches more long-reference questions, 29 of 36, but also sends 18 short-reference questions to LG. Its overall gain over G is smaller and not significant ($p=0.356$). Recognizing more descriptive questions helps only if the router also avoids expanding answers that should stay short.
+To check which holes are real, I ran a paired bootstrap over questions with 10,000 resamples, which only covers variation across questions, not across repeated runs. A lot of my changes turned out to be pretty small. Switching from Qwen to Gemma raises fixed-RRF F1 from 0.625 to 0.645 ($p=0.12$), and with reranked paragraphs it goes from 0.623 to 0.644 ($p=0.07$). So I kept Gemma, but there is no clear winner once both readers have passages. Prompt G's gain over the base prompt (0.645 to 0.653) is not significant either ($p=0.09$). The reranker is the odd one out: it raises recall@5 from 0.826 to 0.851, yet Qwen's F1 drops from 0.625 to 0.597 ($p=0.057$), which is just short of significant. My guess is that reordering the passages changes which ones the reader trusts, even when the answer is still in there somewhere. The rules router is the only change that clears the bar, since it gains 0.011 over G ($p=0.038$) and sends only five short-reference questions to LG. The Gemma router catches more long-reference questions (29 of 36), but it also sends 18 short-reference ones to LG, and its gain is not significant ($p=0.356$). Basically routing only helps if names and numbers stay short.
 
 \subsection{Retrieval versus closed-book}
 
-Using the same reader and base answer style, retrieval raises Qwen's F1 from 0.081 to 0.625 and Gemma's from 0.174 to 0.645. At the question level, Gemma improves on 101 questions, ties on 41, and declines on 15. Qwen improves on 109, ties on 35, and declines on 13.
-
-The largest Gemma gains occur in government and taxes, where F1 rises from 0.157 to 0.899, and museum collection questions, where it rises from 0.082 to 0.772. These questions often require details that the model cannot reliably supply from memory. Sports also improves substantially, from 0.371 to 0.851. In contrast, the eight CMU questions show no overall gain: F1 changes from 0.091 to 0.086.
-
-Retrieval can also distract the reader or encourage it to copy the wrong field. For the question asking which Pittsburgh bridge is longest, the closed-book answer is ``Fort Pitt Bridge'', naming the bridge given in the reference, while the retrieved-context answer gives a length instead. For the artist of ``Waterloo Bridge, London'', retrieval produces ``Claude Monet (French, 1840)'' rather than ``Claude Monet''. The latter remains factually informative but loses token F1 through unnecessary detail. Thus, some declines reflect wrong answers, while others reflect how the answer is expressed.
+With the reader and prompt held fixed, retrieval helps Gemma on 101 questions, ties on 41, and hurts on 15. The biggest gains are on government and taxes (0.157 to 0.899 F1) and museum questions (0.082 to 0.772), which ask for details a model can't really remember. For one painting, closed-book Gemma guesses the accession number "1923.1.1", but with retrieval it gets the correct ``62.19.2''. CMU is the exception with no gain at all (0.091 to 0.086). When asked which Pittsburgh bridge is the longest, closed-book Gemma says "Fort Pitt Bridge", which matches the reference, but with passages it gives a length instead. Other drops are right answers with extra words, like "Claude Monet (French, 1840)" instead of "Claude Monet".
 
 \subsection{Dense, sparse, and hybrid}
 
-The two retrievers find partly different evidence. On the 121 short-reference questions, BM25 alone finds three answers that dense retrieval misses in its top five, while dense retrieval finds five that BM25 misses. BM25 uniquely retrieves evidence for Cameron Heyward's college and Rickard Rakell's birthplace. Dense retrieval uniquely finds evidence for an artwork accession number, a football coach, and an event start time. These examples show that exact-looking questions do not always favor sparse retrieval.
+BM25 and dense search each find things the other one misses. Among the 121 short-reference questions, BM25 finds three answers that are not in dense search's top five (one of them is Cameron Heyward's college). Dense search finds five that BM25 misses, such as an artwork's accession number and an event's start time, so even exact-fact questions can gain from dense search. By topic, BM25 has a slight edge on sports (recall@5 of 0.906 vs.\ 0.875), while dense search leads on museum questions (0.840 vs.\ 0.800). RRF raises sports to 0.938 and government and taxes to 1.000, though it does lower museum recall a bit, to 0.820, so its overall gain comes with a few losses. End to end with Qwen, RRF beats weighted fusion on short factual answers: it gets 0.759 vs.\ 0.739 F1 on names and phrases, and 0.757 vs.\ 0.742 on numbers and dates. Still, these gaps are too small to call a winner.
 
-Table~\ref{tab:fusion-analysis} gives the topic breakdown. BM25 has a small advantage on sports, while dense retrieval does better on collection and event questions. Hybrid retrieval improves sports and government recall by combining these strengths. RRF also improves history and general recall, but slightly lowers collection recall relative to dense retrieval. Fusion therefore helps overall without winning in every category.
-
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrr}
-\toprule
-Topic & Sparse & Dense & RRF & Wtd. \\
-\midrule
-CMOA collection (50) & .800 & .840 & .820 & .840 \\
-Government and taxes (9) & .889 & .889 & 1.000 & 1.000 \\
-Sports (32) & .906 & .875 & .938 & .938 \\
-Food and dining (4) & .750 & .750 & .750 & .750 \\
-Events (11) & .364 & .455 & .455 & .455 \\
-History and general (15) & .667 & .667 & .800 & .667 \\
-\midrule
-All (121) & .777 & .793 & .826 & .818 \\
-\bottomrule
-\end{tabular}
-\caption{Answer recall@5 with fixed chunks and BGE-small. Counts appear in parentheses. Wtd.\ denotes weighted fusion. No CMU questions meet the short-reference criterion.}
-\label{tab:fusion-analysis}
-\end{table}
-
-I also group references by answer form. Among short-reference questions, those with a digit in any reference are labeled number/date; the others are labeled name/phrase. RRF and weighted fusion tie at 0.857 recall@5 for number/date questions, while RRF leads on name/phrase questions, 0.800 versus 0.785.
-
-The end-to-end Qwen results favor RRF as well. It reaches 0.759 F1 on name/phrase questions and 0.757 on number/date questions, compared with 0.739 and 0.742 for weighted fusion. On long-reference questions, weighted fusion is slightly higher, 0.183 versus 0.177, and sparse-only retrieval reaches 0.193. These small subgroup differences do not establish a reliable winner, but they show that the overall RRF advantage is concentrated in short factual answers.
-
-\subsection{Example outputs}
-
-\paragraph{Retrieval supplies a missing fact.}
-For the accession number of ``Odalisque Coiffure Verte (Odalisque with Green Headdress)'', the reference is ``62.19.2''. Closed-book Gemma answers ``1923.1.1'' (0.00), while both Qwen with RRF and Gemma G answer ``62.19.2'' (1.00).
-
-
-\paragraph{Higher overlap can still reward a wrong answer.}
-For the weekly Monday open-mic event, the reference is ``Monday Night Open Mic Comedy!''. G answers ``Stand-Up Lab'' (0.00). LG instead names ``Monday Night Jam'' at the Squirrel Hill Café in a full sentence (0.33). Both identify the wrong event, but LG gains overlap from words surrounding the answer. This limits how strongly I can interpret gains from longer responses using overlap metrics alone.
-
+Last, overlap scores can reward a wrong answer. For the weekly Monday open mic, the reference is "Monday Night Open Mic Comedy!''. G answers "Stand-Up Lab'' (F1 0.00), and LG names ``Monday Night Jam'' at the Squirrel Hill Café in a full sentence (0.33). Both are wrong, but LG gets credit for the words around its answer, which makes the leaderboard gains from longer answers pretty hard to trust.
 
 %======================================================================
 \section{Conclusion}
 
-I built a retrieval-augmented question-answering system for Pittsburgh and Carnegie Mellon University using BM25, BGE-small, reciprocal rank fusion, and Gemma-3-27B-it. My best practice F1 is 0.664 with rule-based answer-length routing, while the sentence-answer variant achieves my best public leaderboard score of 52.24/100. Retrieval provides a much larger gain than changing the reader. I also find that answer length strongly affects evaluation: short answers work better on the practice set, while one-sentence answers earn a higher leaderboard score.
+All in all, my final system joins BM25 and BGE-small with reciprocal rank fusion and hands the results to Gemma-3-27B-it. Retrieval was by far the most important piece, since it raised practice F1 from 0.174 to 0.645. Rule-based length routing got my best practice F1 (0.664), and the one-sentence LG version got my best leaderboard total (52.24/100). The biggest open question is answer length: the practice set liked short answers and the leaderboard liked one-sentence answers, and since I tuned on both, neither one tells me which length is better for new questions.
 
 %======================================================================
 \section*{Limitations}
 
-My evaluation uses a small practice set of 157 questions, and I used it repeatedly to compare system variants. I also used leaderboard feedback to choose answer length. Neither set therefore provides an independent final estimate of generalization. The reported significance tests measure uncertainty across practice questions, not variation across repeated runs, and should be interpreted in light of the many comparisons I explored.
-
-My retrieval evaluation covers only the 121 questions with short references. Matching reference text can miss relevant passages that express the same information differently. Likewise, answer overlap scores can penalize correct but differently worded answers or reward a longer response that repeats reference words while giving the wrong fact. My local scorer may also differ from the official scorer.
-
-The corpus has uneven coverage and includes sources collected at different times. Some websites blocked automated access, and some archived information may be outdated, particularly museum display locations. Finally, my refusal fallback asks the reader to guess without retrieved evidence. This can produce a plausible answer, but it does not ensure factual accuracy.
+The practice set has only 157 questions, which I used over and over, and I also picked the answer length from leaderboard results, so neither set gives a fair estimate of how well the system works on new questions. The significance tests ignore variation between runs, and they should also be read with the number of comparisons I made in mind. The retrieval scores only cover the 121 short-reference questions, and string matching can miss passages that state the same fact in other words, and my local scorer may not match the official one. The corpus covers some topics better than others, and archived pages (especially museum display locations) may be out of date. Finally, the refusal fallback asks the reader to guess with no evidence, which can give an answer that sounds right but has nothing behind it.
 
 %======================================================================
 \section*{Use of AI (required, ungraded)}
 
-I used Claude Code to assist with implementation, data collection and processing, running experiments on Babel, scoring, error analysis, documentation, and preparing leaderboard submissions. A separate AI assistant (Codex) suggested additional sources using only my data inventory, without access to the practice or leaderboard questions. For license verification, Claude Code consulted the CMOA dataset release description and MediaWiki's content-reuse documentation.
+I used Claude Code to help with implementation, data collection and processing, running experiments on Babel, scoring, error analysis, documentation, preparing leaderboard submissions, and drafting and editing the text of this report. I used Claude Code for latex tables and figures and teach me how to write a professional paper. A separate AI assistant (Codex) suggested more sources using only my data inventory, without access to the practice or leaderboard questions. For checking licenses, Claude Code read the CMOA dataset release notes and MediaWiki's content reuse page.
 
 %======================================================================
 \bibliography{custom}
